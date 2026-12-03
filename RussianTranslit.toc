@@ -1,0 +1,12 @@
+## Interface: 120107, 16001
+## Title: RussianTranslit
+## Notes: Type Russian on a Latin keyboard. /rus turns translit on, /ang (or /анг) turns it off.
+## Notes-ruRU: Пишите по-русски на латинской раскладке. /rus включает транслит, /ang (или /анг) выключает.
+## Author: Evgeni
+## Version: @project-version@
+## SavedVariables: RussianTranslitDB
+## X-License: MIT
+## X-Website: https://github.com/illidan80/RussianTranslit
+
+RussianTranslit.lua
+Bindings.xml

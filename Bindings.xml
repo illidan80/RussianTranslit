@@ -1,0 +1,5 @@
+<Bindings>
+  <Binding name="TRANSONOFF" header = "RUSTRANS">
+      SwitchLang();
+  </Binding>
+</Bindings>
