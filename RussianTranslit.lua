@@ -10,6 +10,8 @@
 --   * Slash command tokens ("/w", "/raid", "/dance", "/rus", ...) are typed as-is while
 --     translit is on, so chat commands keep working. Translit resumes after the first space.
 --   * The on-screen UI is a small draggable indicator (RU / EN) that only shows the state.
+--   * The "Translit On/Off" key binding also works while typing in an edit box, so you can
+--     switch languages in the middle of a message.
 
 local ADDON_NAME = ...
 
@@ -17,6 +19,7 @@ BINDING_HEADER_RUSTRANS = "Russian Translit"
 BINDING_NAME_TRANSONOFF = "Translit On/Off"
 
 local enabled = true  -- translit is ON by default on login
+local setEnabled      -- defined in the Switching section below
 
 -- Single key -> letter mapping.
 local MAP = {
@@ -89,6 +92,23 @@ local function onChar(editBox, char)
 	editBox:SetCursorPosition(#newBefore)
 end
 
+-- WoW does not run key bindings while an edit box has keyboard focus, so the
+-- "Translit On/Off" binding is checked here, inside the box, as well.
+local function isTranslitBinding(key)
+	local combo = key
+	if IsShiftKeyDown() then combo = "SHIFT-" .. combo end
+	if IsControlKeyDown() then combo = "CTRL-" .. combo end
+	if IsAltKeyDown() then combo = "ALT-" .. combo end  -- WoW order: ALT-CTRL-SHIFT-KEY
+	local key1, key2 = GetBindingKey("TRANSONOFF")
+	return combo == key1 or combo == key2
+end
+
+local function onKeyDown(editBox, key)
+	if key and isTranslitBinding(key) then
+		setEnabled(not enabled, true) -- silent: the RU / EN label shows the state
+	end
+end
+
 ------------------------------------------------------------------------
 -- Hook every edit box that receives keyboard focus
 ------------------------------------------------------------------------
@@ -100,6 +120,7 @@ local function hookEditBox(box)
 	if box.GetObjectType and box:GetObjectType() ~= "EditBox" then return end
 	hooked[box] = true
 	pcall(box.HookScript, box, "OnChar", onChar)
+	pcall(box.HookScript, box, "OnKeyDown", onKeyDown)
 end
 
 local watcher = CreateFrame("Frame")
@@ -199,7 +220,7 @@ end
 ------------------------------------------------------------------------
 -- Switching
 ------------------------------------------------------------------------
-local function setEnabled(on, silent)
+function setEnabled(on, silent) -- assigns the local declared at the top
 	enabled = on and true or false
 	refreshIndicator()
 	if not silent then

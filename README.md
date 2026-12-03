@@ -51,7 +51,11 @@ ya tebya zhdu u vhoda   ->  я тебя жду у входа
 | `/translit on`, `/translit off` | включить / выключить |
 | `/translit reset` | вернуть индикатор на место |
 
-Можно назначить клавишу: Настройки → Назначение клавиш → Russian Translit.
+Можно назначить клавишу: Настройки → Назначение клавиш → Russian Translit. Клавиша работает и во время набора, так что можно переключиться посреди фразы (здесь назначена F12):
+
+```
+ya ispol'zuyu addon [F12]OpenMap [F12]no on rabotaet   ->  я использую аддон OpenMap но он работает
+```
 
 ### Индикатор
 
@@ -85,7 +89,7 @@ Letter mapping is in the table above. Two-key combinations: `zh` ж, `ch` ч, `s
 | `/translit on`, `/translit off` | turn on / off |
 | `/translit reset` | move the indicator back to its default place |
 
-You can also bind a key: Key Bindings → Russian Translit.
+You can also bind a key: Key Bindings → Russian Translit. The key works while you are typing too, so you can switch in the middle of a message, for example to type an English addon name.
 
 ### Install
 
