@@ -63,7 +63,7 @@ ya ispol'zuyu addon [F12]OpenMap [F12]no on rabotaet   ->  я использую
 
 ### Установка
 
-- **CurseForge**: выберите в приложении WoW Forever (или Retail) и найдите RussianTranslit.
+- **CurseForge**: выберите в приложении WoW Forever (или Retail) и найдите RussianTranslit, или откройте [страницу аддона](https://www.curseforge.com/wow/addons/russiantranslit).
 - **Вручную**: скачайте zip со страницы [Releases](https://github.com/illidan80/RussianTranslit/releases) и распакуйте папку `RussianTranslit` в `World of Warcraft\_forever_\Interface\AddOns\` (для Retail: `_retail_`).
 
 ---
@@ -93,7 +93,7 @@ You can also bind a key: Key Bindings → Russian Translit. The key works while 
 
 ### Install
 
-- **CurseForge**: pick WoW Forever (or Retail) in the app and search for RussianTranslit.
+- **CurseForge**: pick WoW Forever (or Retail) in the app and search for RussianTranslit, or open the [addon page](https://www.curseforge.com/wow/addons/russiantranslit).
 - **Manual**: download the zip from [Releases](https://github.com/illidan80/RussianTranslit/releases) and extract the `RussianTranslit` folder into `World of Warcraft\_forever_\Interface\AddOns\` (or `_retail_`).
 
 ## License
